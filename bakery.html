@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>canard — Online Bread Bakery</title>
+    <link rel="stylesheet" href="bakery.css" />
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <header>
+    <div class="container nav-row">
+      <a href="#top" class="brand">
+      
+        <span>canard</span>
+      </a>
+      <nav class="nav-actions">
+        <a href="#bread">Breads</a>
+        <button type="button" id="openStoryNav">Our Story</button>
+        <button type="button" id="openCartBtn" class="cart-button">
+          Cart <span id="cartBadge" class="badge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="arch-frame">
+        
+        <div class="arch-label">Est. 2016 • Bread Only</div>
+      </div>
+      <div>
+        <h1>canard</h1>
+        <p>Warm, slow-fermented loaves baked daily : strictly bread and no pastries, inspired by classic Disney and Studio Ghibli bakeries.</p>
+        <div class="button-row">
+          <a href="#bread" class="btn-primary">Browse Our Breads</a>
+          <button type="button" id="openStoryHero" class="btn-secondary">Our Story</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="bread" class="catalog">
+      <h2>Today's Loaves</h2>
+      <p class="catalog-note">Fresh bread only, priced in TND.</p>
+      <div id="filters" class="filters"></div>
+      <div id="breadGrid" class="bread-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div class="footer-brand">
+
+        <span>canard</span>
+      </div>
+      <div class="footer-links">
+        <button type="button" id="openStoryFooter">Our Story</button>
+        <span>Tel: <strong>56987265</strong></span>
+        <span>contact@canardbakery.tn</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="backdrop" class="backdrop"></div>
+
+  <aside id="storyDrawer" class="drawer" aria-label="Our Story">
+    <div class="drawer-header">
+      <h3>Our Story</h3>
+      <button type="button" id="closeStory" class="close-btn">&times;</button>
+    </div>
+     <div class="drawer-body">
+      <img alt="canard logo" class="story-logo" />
+      <div class="story-text">
+        <p>Created in <strong>2016</strong>, <strong>canard</strong> was born from a wish to adopt the warm, nostalgic charm of <strong>old Disney</strong> and <strong>Studio Ghibli</strong> bakery styles.</p>
+        <p>We are a bakery that sells <strong>strictly bread and no pastries</strong>,dedicated entirely to honest, crusty loaves baked fresh every morning.</p>
+        <p>The name <strong>canard</strong> comes from the timeless <strong>love of ducks for bread</strong>.</p>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" id="storyBrowse" class="btn-primary full-btn">Browse Our Breads</button>
+    </div>
+  </aside>
+
+  <aside id="cartDrawer" class="drawer" aria-label="Cart and Checkout">
+    <div class="drawer-header">
+      <h3>Your Cart</h3>
+      <button type="button" id="closeCart" class="close-btn">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="section-title">What to buy</div>
+      <div id="cartItems"></div>
+
+      <div class="section-title">Order summary</div>
+      <div class="summary-box">
+        <div class="summary-row"><span>Subtotal</span><span id="subtotalText">0.000 TND</span></div>
+        <div class="summary-row"><span>Delivery fee</span><span>5.000 TND</span></div>
+        <div class="summary-total"><span>Total</span><span id="totalText">5.000 TND</span></div>
+      </div>
+
+      <form id="checkoutForm" novalidate>
+        <div class="section-title">Contact &amp; Delivery fee</div>
+        <label class="field">
+          Phone Number *
+          <input id="phoneInput" type="tel" placeholder="11111111" required />
+        </label>
+        <label class="field">
+          Email *
+          <input id="emailInput" type="email" placeholder="you@example.com" required />
+        </label>
+        <label class="field">
+          Address *
+          <textarea id="addressInput" rows="2" placeholder="Street, city..." required></textarea>
+        </label>
+<div class="section-title">How to purchase</div>
+        <div class="payment-row">
+          <button type="button" class="payment-btn active" data-payment="Cash">Cash</button>
+          <button type="button" class="payment-btn" data-payment="Card">Card</button>
+        </div>
+
+        <div id="orderMessage" class="message"></div>
+      </form>
+
+      <div class="support-box">
+        <div><strong>Need help?</strong></div>
+        <div>Telephone: <strong>56987265</strong></div>
+        <div>Email: <strong>contact@canardbakery.tn</strong></div>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" id="placeOrderBtn" class="btn-primary full-btn">Place Order</button>
+    </div>
+  </aside>
+<script>
+    const DELIVERY_FEE = 5;
+    const CATEGORIES = ['All', 'Sourdough', 'Baguettes', 'Rye & Seeded', 'Soft & Rich'];
+    const BREADS = [
+      { id: '1', name: 'Olive and Rosemary Boule', category: 'Sourdough', price: 3.0, desc: 'Slow-fermented sourdough with olives and fresh rosemary.' },
+      { id: '2', name: 'Salted Butter Bread', category: 'Soft & Rich', price: 2.5, desc: 'Golden loaf brushed with cultured salted butter.' },
+      { id: '3', name: 'Seeded Dark Rye', category: 'Rye & Seeded', price: 2.0, desc: 'Hearty dark rye crusted with toasted seeds.' },
+      { id: '4', name: 'Pillowy Milk Loaves', category: 'Soft & Rich', price: 3.5, desc: 'Cloud-soft, lightly sweet pull-apart milk bread.' },
+      { id: '5', name: 'Country Sourdough', category: 'Sourdough', price: 3.0, desc: 'Blistered chestnut crust with a tender open crumb.' },
+      { id: '6', name: 'Épi de Blé Baguette', category: 'Baguettes', price: 1.5, desc: 'Wheat-stalk shaped baguette made for tearing and sharing.' }
+    ];
+
+    let activeCategory = 'All';
+    let paymentMethod = 'Cash';
+    let cart = [];
+
+    function formatTND(amount) {
+      return amount.toFixed(3) + ' TND';
+    }
+ function renderFilters() {
+      const box = document.getElementById('filters');
+      box.innerHTML = CATEGORIES.map(cat =>
+        `<button type="button" class="filter-btn ${cat === activeCategory ? 'active' : ''}" data-cat="${cat}">${cat}</button>`
+      ).join('');
+
+      box.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
+          renderBreads();
+        });
+      });
+    }
+
+    function renderBreads() {
+      const grid = document.getElementById('breadGrid');
+      const list = activeCategory === 'All'
+        ? BREADS
+        : BREADS.filter(item => item.category === activeCategory);
+
+      grid.innerHTML = list.map(bread => `
+        <article class="bread-card">
+          <div>  <div class="bread-cat">${bread.category}</div>
+            <h3>${bread.name}</h3>
+            <p>${bread.desc}</p>
+          </div>
+          <div class="bread-foot">
+            <span class="price">${formatTND(bread.price)}</span>
+            <button type="button" class="add-btn" data-id="${bread.id}">Add to Cart</button>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.add-btn').forEach(btn => {
+        btn.addEventListener('click', () => addToCart(btn.dataset.id));
+      });
+    }
+     function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const bread = BREADS.find(item => item.id === id);
+        cart.push({ ...bread, qty: 1 });
+      }
+      document.getElementById('orderMessage').className = 'message';
+      renderCart();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(entry => entry.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(entry => entry.id !== id);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById('cartBadge').textContent = count;
+      document.getElementById('subtotalText').textContent = formatTND(subtotal);
+      document.getElementById('totalText').textContent = formatTND(subtotal + DELIVERY_FEE);
+ const list = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        list.innerHTML = '<div class="empty-box">Your cart is empty.</div>';
+        return;
+      }
+
+      list.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <div><strong>${item.name}</strong></div>
+            <div>${formatTND(item.price)}</div>
+          </div>
+          <div class="qty-controls">
+            <button type="button" data-id="${item.id}" data-delta="-1">-</button>
+            <span>${item.qty}</span>
+            <button type="button" data-id="${item.id}" data-delta="1">+</button>
+            <button type="button" class="remove-btn" data-remove="${item.id}">Remove</button>
+          </div>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('[data-delta]').forEach(btn => {
+        btn.addEventListener('click', () => changeQty(btn.dataset.id, Number(btn.dataset.delta)));
+      });
+
+      list.querySelectorAll('[data-remove]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          cart = cart.filter(entry => entry.id !== btn.dataset.remove);
+          renderCart();
+        });
+      });
+    }
+     function openDrawer(id) {
+      closeDrawers();
+      document.getElementById(id).classList.add('open');
+      document.getElementById('backdrop').classList.add('open');
+      document.body.classList.add('no-scroll');
+    }
+
+    function closeDrawers() {
+      document.getElementById('storyDrawer').classList.remove('open');
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('backdrop').classList.remove('open');
+      document.body.classList.remove('no-scroll');
+    }
+
+    document.querySelectorAll('.payment-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.payment-btn').forEach(item => item.classList.remove('active'));
+        btn.classList.add('active');
+        paymentMethod = btn.dataset.payment;
+      });
+    });
+
+    document.getElementById('placeOrderBtn').addEventListener('click', () => {
+      const phone = document.getElementById('phoneInput').value.trim();
+      const email = document.getElementById('emailInput').value.trim();
+      const address = document.getElementById('addressInput').value.trim();
+      const msg = document.getElementById('orderMessage');
+
+      if (cart.length === 0) {
+        msg.className = 'message error';
+        msg.textContent = 'Please add at least one bread to your cart.';
+        return;
+      }
+ if (!phone || !email || !address) {
+        msg.className = 'message error';
+        msg.textContent = 'Please fill in your phone number, email, and address.';
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0) + DELIVERY_FEE;
+      msg.className = 'message success';
+      msg.textContent = `Order confirmed! Total: ${formatTND(total)} (${paymentMethod}). We will contact ${phone}.`;
+
+      cart = [];
+      document.getElementById('checkoutForm').reset();
+      renderCart();
+    });
+
+    document.getElementById('openStoryNav').addEventListener('click', () => openDrawer('storyDrawer'));
+    document.getElementById('openStoryHero').addEventListener('click', () => openDrawer('storyDrawer'));
+    document.getElementById('openStoryFooter').addEventListener('click', () => openDrawer('storyDrawer'));
+    document.getElementById('openCartBtn').addEventListener('click', () => openDrawer('cartDrawer'));
+    document.getElementById('closeStory').addEventListener('click', closeDrawers);
+    document.getElementById('closeCart').addEventListener('click', closeDrawers);
+    document.getElementById('backdrop').addEventListener('click', closeDrawers);
+    document.getElementById('storyBrowse').addEventListener('click', () => {
+      closeDrawers();
+      document.getElementById('bread').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeDrawers();
+    });
+
+    renderFilters();
+    renderBreads();
+    renderCart();
+  </script>
+</body>
+</html>
