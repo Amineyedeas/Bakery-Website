@@ -585,3 +585,11 @@
         text-align: center;
       }
       }
+.logo { width: 52px; height: 42px; object-fit: contain; }
+.hero-duck { width: 100%; }
+.footer-logo-circle img { mix-blend-mode: normal; }
+.bread-card { flex-direction: column; justify-content: flex-start; }
+.bread-img { width: 100%; height: 210px; object-fit: cover; border-radius: 10px; margin-bottom: 12px; }
+.bread-foot { margin-top: auto; }
+a.btn-primary { display: inline-block; }
+
