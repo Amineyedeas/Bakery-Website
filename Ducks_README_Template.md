@@ -9,7 +9,7 @@
 | Member | Student ID | Email |
 |---|---|---|
 | [Zeineb M'hamdi] | [13046098] | [zouzoumh06@gmail.com] |
-| [Amine Yedeas] | [ID] | [email] |
+| [Amine Yedeas] | [15377347] | [yedesamine36@gmail.com] |
 
 
 **Team name:** [Ducks] 
@@ -48,7 +48,7 @@ Images: duck.png, olive.jpg, butter.jpg, rye.jpg, milk.jpg, sourdough.jpg, bague
 
 Starter styling and JavaScript drafting: AI-assisted in VS Code, then reviewed and edited by the team.
 
-Images (duck.png and bread photos):[Add exact source/photographer/licence or "None" if original]
+Images (duck.png and bread photos):[All from Pinterest]
 
 ## 8. What we would improve
 
@@ -66,6 +66,6 @@ Connect the order form to a real backend instead of resetting cart state locally
 
 **Sign-off** (typing your full name counts as your signature):
 
-- [Amine Yedeas], [2026-12-26]
+- [Mohamed Amine Yedeas], [2026-12-26]
 - [Zeineb M'hamdi], [2026-12-26]
 
